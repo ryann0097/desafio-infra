@@ -1,0 +1,25 @@
+services:
+  tomcat-server:
+    image: tomcat:10.1-jdk21-openjdk-slim
+    container_name: rsalgados-tomcat
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./ROOT.war:/usr/local/tomcat/webapps/ROOT.war
+    networks:
+      - esig-net
+
+  jboss-server:
+    image: quay.io/wildfly/wildfly:latest
+    container_name: rsalgados-jboss
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./ROOT.war:/opt/jboss/wildfly/standalone/deployments/ROOT.war
+    command: /opt/jboss/wildfly/bin/standalone.sh -b 0.0.0.0
+    networks:
+      - esig-net
+
+networks:
+  esig-net:
+    driver: bridge
